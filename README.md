@@ -10,14 +10,6 @@ Um controle remoto aciona dispositivos como lâmpadas e ar-condicionado. Cada a�
 
 **Command** — a interface `Comando` define `executar()` e `desfazer()`. Cada ação (ligar/desligar) é encapsulada em uma classe concreta que conhece o dispositivo alvo. O `ControleRemoto` atua como Invoker: dispara comandos e mantém um histórico para desfazer em pilha (LIFO).
 
-## Como rodar
-
-```bash
-cd Java-Command
-mvn test
-```
-
-8 testes passando.
 
 ## Diagrama de classes
 

@@ -1,0 +1,65 @@
+@startuml DiagramaDeClasses
+
+skinparam classBackgroundColor White
+skinparam classBorderColor Black
+skinparam arrowColor Black
+skinparam linetype ortho
+hide fields
+hide circle
+
+interface Comando {
+    + executar() : void
+    + desfazer() : void
+}
+
+class Lampada {
+    + Lampada(nome : String)
+    + ligar() : void
+    + desligar() : void
+    + isLigada() : boolean
+}
+
+class ArCondicionado {
+    + ArCondicionado(nome : String)
+    + ligar() : void
+    + desligar() : void
+    + isLigado() : boolean
+}
+
+class LigarLampada {
+    + executar() : void
+    + desfazer() : void
+}
+
+class DesligarLampada {
+    + executar() : void
+    + desfazer() : void
+}
+
+class LigarArCondicionado {
+    + executar() : void
+    + desfazer() : void
+}
+
+class DesligarArCondicionado {
+    + executar() : void
+    + desfazer() : void
+}
+
+class ControleRemoto {
+    + executar(comando : Comando) : void
+    + desfazer() : boolean
+    + totalNoHistorico() : int
+}
+
+Comando <|.. LigarLampada
+Comando <|.. DesligarLampada
+Comando <|.. LigarArCondicionado
+Comando <|.. DesligarArCondicionado
+LigarLampada --> Lampada
+DesligarLampada --> Lampada
+LigarArCondicionado --> ArCondicionado
+DesligarArCondicionado --> ArCondicionado
+ControleRemoto --> "*" Comando : historico
+
+@enduml
